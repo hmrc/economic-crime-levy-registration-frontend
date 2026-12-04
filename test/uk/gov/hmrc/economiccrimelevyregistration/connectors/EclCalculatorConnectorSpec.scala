@@ -44,7 +44,8 @@ class EclCalculatorConnectorSpec extends SpecBase {
         val newCalculatedLiabilityRequest =
           calculateLiabilityRequest.copy(amlRegulatedActivityLength = EclTaxYear.yearInDays)
         val bandRange                     = calculatedLiability.bands.small.copy(amount = BigDecimal(20000.00))
-        val band                          = Bands(small = bandRange, medium = bandRange, large = bandRange, veryLarge = bandRange)
+        val band                          =
+          Bands(small = bandRange, medium = Some(bandRange), large = Some(bandRange), veryLarge = Some(bandRange))
         val newCalculatedLiability        = calculatedLiability.copy(amountDue = EclAmount(BigDecimal(2000.00)), bands = band)
 
         when(mockHttpClient.post(ArgumentMatchers.eq(expectedUrl))(any())).thenReturn(mockRequestBuilder)
